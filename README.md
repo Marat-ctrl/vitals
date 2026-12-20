@@ -47,4 +47,4 @@ Vitals uses SwiftUI and AppKit. It uses Liquid Glass on macOS 26 and later when 
 
 ## Developer
 
-[**Marat Vakilov (@Marat-ctrl)**](https://github.com/Marat-ctrl) · Project lead, product design, and maintainer.
+[**Marat Vakilov (@Marat-ctrl)**](https://github.com/Marat-ctrl) · Project lead, [product design](docs/design.md), and maintainer.
