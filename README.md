@@ -1,27 +1,39 @@
-<img src="docs/vitals-icon.png" align="right" width="96" alt="Vitals icon">
+<div align="center">
+  <img src="docs/vitals-icon.png" width="90" alt="Vitals">
+  <h1>Vitals</h1>
+  <p><strong>See how hard your Mac is working, right from the menu bar.</strong></p>
+  <p><a href="https://github.com/Marat-ctrl/vitals/releases/download/v1.1.2/Vitals-1.1.2-arm64.zip"><strong>Download Vitals for Apple Silicon</strong></a> · <a href="https://github.com/Marat-ctrl/vitals/releases/latest">Release notes</a></p>
+  <p>macOS 14+ · No Dock icon · No admin privileges</p>
+</div>
 
-# Vitals
+When your Mac feels hot or slow, Vitals gives you the numbers without making you leave what you’re doing. Keep CPU load, chip temperature, and memory use up top. Click the pulse icon for per-core readings, live graphs, and a breakdown of available temperature sensors.
 
-**A lightweight system monitor for the macOS menu bar.** Glance at CPU load, chip temperature, and memory use without opening Activity Monitor. Click the pulse icon for the full panel.
+<div align="center">
+  <img src="docs/vitals-overview.png" width="46%" alt="Vitals in dark mode showing total CPU load, performance and efficiency cores, and GPU history">
+  <img src="docs/vitals-sensors.png" width="46%" alt="Vitals in light mode showing CPU, GPU, SSD, battery, memory, and case temperatures">
+</div>
 
-[Download for Apple Silicon](https://github.com/Marat-ctrl/vitals/releases/latest) · macOS 14+
+<sub>Previews of the Vitals interface with sample readings. The current app interface is in Russian.</sub>
 
-## What it shows
+## A quick look or the full picture
 
-- **Menu bar:** any one reading, CPU and temperature together, all three, or just the icon. The indicator fits the current text. It keeps the last valid CPU reading between samples rather than flashing a dash.
-- **Detailed panel:** system and per-core CPU load, GPU utilization, memory pressure and swap, disk and network throughput, battery charge and cycles, and the temperatures your Mac exposes. CPU, GPU, and temperature charts show up to 60 seconds while the panel is open.
-- **Controls:** choose the visible cards and refresh interval, and optionally launch at login. The app has no Dock icon. Close the panel with Esc or a click outside it.
-- **Background sampling:** only the menu bar readings are polled when the panel is closed. Icon-only mode stops the polling timer altogether.
+| At a glance | One click away |
+| --- | --- |
+| CPU load, chip temperature, and memory use | CPU by core, GPU load, memory pressure, and swap |
+| One reading, two, all three, or just the icon | Available temperature sensors, disk and network throughput, and battery status |
+| Compact text that fits the current values | Up to 60 seconds of CPU, GPU, and temperature history while the panel is open |
 
-Vitals uses SwiftUI and AppKit. It uses Liquid Glass on macOS 26 and later when built with the matching SDK, and a translucent system material on older supported versions.
+Vitals runs in the menu bar and only samples the readings you’ve asked it to show when the panel is closed. Choose icon-only mode to stop polling altogether while the panel is closed. The gear menu lets you choose cards, refresh frequency, and whether to start at login.
 
 ## Install
 
-Download the ZIP from [Releases](https://github.com/Marat-ctrl/vitals/releases/latest), unzip it, and move `Vitals.app` to Applications or `~/Applications`. The release is ad-hoc signed, not notarized. If macOS blocks the downloaded copy, build it locally with the commands below.
+1. [Download the ZIP](https://github.com/Marat-ctrl/vitals/releases/download/v1.1.2/Vitals-1.1.2-arm64.zip) for Apple Silicon.
+2. Unzip it and move `Vitals.app` to Applications or `~/Applications`.
+3. Open Vitals and look for the pulse icon in the menu bar.
 
-## Build & test
+The downloadable build is ad-hoc signed, not notarized. If macOS blocks the downloaded copy, build it locally with Apple’s Command Line Tools.
 
-Install Apple Command Line Tools, then run:
+## Build locally
 
 ```sh
 ./build.sh --install
@@ -29,8 +41,10 @@ Install Apple Command Line Tools, then run:
 ./Tests/smoke.sh
 ```
 
-The build produces `Vitals.app` in the checkout and installs a copy to `~/Applications` with `--install`. No Xcode project or administrator privileges are required. Build and runtime checks were run on a MacBook Air M3.
+The build produces `Vitals.app` in the checkout. With `--install` it also installs a copy to `~/Applications`. No Xcode project is needed. The release was tested on a MacBook Air M3.
 
-## Hardware notes
+Vitals uses SwiftUI and AppKit. It uses Liquid Glass on macOS 26 and later when built with the matching SDK, and a translucent system material on compatible older versions. Sensor availability depends on the hardware. Current CPU/GPU frequencies and total system power aren’t shown in this release; battery wattage is not whole-Mac power.
 
-Temperature labels are grouped by component when identifiable; an SMC label is not necessarily a physical core number. Availability varies by Mac model and macOS version. Current CPU/GPU clocks and total Mac power are not reported by this release. Battery wattage measures charge or discharge at the battery, not the entire Mac.
+## Developer
+
+[**Marat Vakilov (@Marat-ctrl)**](https://github.com/Marat-ctrl) · Project lead, product design, and maintainer.
