@@ -1,16 +1,36 @@
+<img src="docs/vitals-icon.png" align="right" width="96" alt="Vitals icon">
+
 # Vitals
 
-Системный монитор для строки меню. В строке меню по умолчанию видны загрузка CPU и температура чипа. Клик по значку открывает панель; шестерёнка переключает настройки. Панель закрывается по Esc или клику снаружи.
+**A lightweight system monitor for the macOS menu bar.** Glance at CPU load, chip temperature, and memory use without opening Activity Monitor. Click the pulse icon for the full panel.
 
-- Установленная копия: `~/Applications/Vitals.app`.
-- Пересборка: `./build.sh`. Пересборка и установка: `./build.sh --install`.
-- Проверка показаний: `./Tests/smoke.sh`. Проверка панели: `Vitals.app/Contents/MacOS/Vitals --verify-panel`.
-- Обычный запуск не требует sudo, Xcode или сторонних программ. Command Line Tools нужны только для пересборки. Подпись локальная, не нотарифицирована для распространения.
-- Liquid Glass применяется при сборке с SDK 26+ и запуске на macOS 26+. Старые совместимые сочетания используют системный полупрозрачный материал.
-- После закрытия панели приложение собирает только показания для строки меню. В этом режиме температура обновляется раз в 3 секунды или реже, независимо от более быстрого интервала CPU.
-- На MacBook Air M3 читаются температуры через IOHID и SMC, загрузка CPU и GPU, память и swap, диск, физические сетевые интерфейсы и батарея. Показания температуры сгруппированы по компонентам; суффикс SMC не означает номер физического ядра. Список датчиков зависит от устройства и macOS.
-- Текущие частоты CPU и GPU, отдельные ватты CPU/GPU и мощность всего Mac эта сборка не показывает. Ватты батареи отражают заряд или разряд и не равны потреблению всего компьютера. У MacBook Air M3 нет вентилятора.
+[Download for Apple Silicon](https://github.com/Marat-ctrl/vitals/releases/latest) · macOS 14+
 
-В версии 1.1 формат «Все три» выглядит как `19%·59°·79%` (CPU, температура, RAM). Для ещё более короткой строки выберите «CPU и температура», один показатель или один значок. В свёрнутом состоянии приложение обновляет только выбранные метрики и не держит панель с графиками. Режим «Только значок» останавливает регулярный опрос, пока панель закрыта.
+## What it shows
 
-В 1.1.2 показание CPU в строке меню не сбрасывается при открытии окна и между измерениями. При запуске до первого реального замера отображается только значок, а не прочерк или выдуманный процент.
+- **Menu bar:** any one reading, CPU and temperature together, all three, or just the icon. The indicator fits the current text. It keeps the last valid CPU reading between samples rather than flashing a dash.
+- **Detailed panel:** system and per-core CPU load, GPU utilization, memory pressure and swap, disk and network throughput, battery charge and cycles, and the temperatures your Mac exposes. CPU, GPU, and temperature charts show up to 60 seconds while the panel is open.
+- **Controls:** choose the visible cards and refresh interval, and optionally launch at login. The app has no Dock icon. Close the panel with Esc or a click outside it.
+- **Background sampling:** only the menu bar readings are polled when the panel is closed. Icon-only mode stops the polling timer altogether.
+
+Vitals uses SwiftUI and AppKit. It uses Liquid Glass on macOS 26 and later when built with the matching SDK, and a translucent system material on older supported versions.
+
+## Install
+
+Download the ZIP from [Releases](https://github.com/Marat-ctrl/vitals/releases/latest), unzip it, and move `Vitals.app` to Applications or `~/Applications`. The release is ad-hoc signed, not notarized. If macOS blocks the downloaded copy, build it locally with the commands below.
+
+## Build & test
+
+Install Apple Command Line Tools, then run:
+
+```sh
+./build.sh --install
+./Tests/regression.sh
+./Tests/smoke.sh
+```
+
+The build produces `Vitals.app` in the checkout and installs a copy to `~/Applications` with `--install`. No Xcode project or administrator privileges are required. Build and runtime checks were run on a MacBook Air M3.
+
+## Hardware notes
+
+Temperature labels are grouped by component when identifiable; an SMC label is not necessarily a physical core number. Availability varies by Mac model and macOS version. Current CPU/GPU clocks and total Mac power are not reported by this release. Battery wattage measures charge or discharge at the battery, not the entire Mac.
